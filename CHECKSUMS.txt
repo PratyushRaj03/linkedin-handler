@@ -3,7 +3,7 @@
 
 ## v1.0.1 (2026-12-23)
 844135f3a7a6e9d4cb8b0f039d2b698c9858e1b6d836f825e15a3cd37c478578  LinkedIn-Handler-Setup-1.0.1.exe  (140,612,798 bytes / 134.10 MB)
-21bc84b040f322e1ae3c2e35debdf04b97ea444144933ad92ee86687d10b5a38  LinkedIn-Handler-v1.0.1-source.zip  (355,175 bytes / 0.34 MB)
+34fd5a9d287071847cdbfa1425340488bb8719c6f382454f3fba0a65de03a76f  LinkedIn-Handler-v1.0.1-source.zip  (374,971 bytes / 0.36 MB)
 
 ## v1.0.0 (2026-12-22)
 0d6aa6eaae27e9531124753fe369279ad66b1f419b7135f2a696ce99967504c2  LinkedIn-Handler-Setup-1.0.0.exe  (140,611,505 bytes / 134.10 MB)
