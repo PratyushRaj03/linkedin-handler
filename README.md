@@ -9,17 +9,19 @@
 </p>
 
 <p align="center">
-  LinkedIn Handler is a standalone Windows desktop productivity workspace built with Electron, React 19, and FastAPI that turns GitHub repositories, verified certificates, and engineering milestones into reviewed LinkedIn posts using bundled <code>llama.cpp</code> local AI inference.
+  LinkedIn Handler is a standalone desktop productivity workspace for **Windows** (stable) and **macOS** (**Beta**) built with Electron, React 19, and FastAPI that turns GitHub repositories, verified certificates, and engineering milestones into reviewed LinkedIn posts using bundled <code>llama.cpp</code> local AI inference.
 </p>
 
 <p align="center">
   <a href="https://linkedin-handler-site.vercel.app"><strong>Official Website</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.0.1/LinkedIn-Handler-Setup-1.0.1.exe"><strong>Download for Windows (v1.0.1)</strong></a>
+  <a href="https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.0.1/LinkedIn-Handler-Setup-1.0.1.exe"><strong>Windows x64 (v1.0.1 Stable)</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.0.1/LinkedIn-Handler-v1.0.1-source.zip"><strong>Source Code (.zip)</strong></a>
+  <a href="https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.1.0-beta.1/LinkedIn-Handler-macOS-arm64.dmg"><strong>macOS Apple Silicon (v1.1.0-beta.1 Beta)</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.0.1"><strong>Release Notes (v1.0.1)</strong></a>
+  <a href="https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.1.0-beta.1/LinkedIn-Handler-macOS-x64.dmg"><strong>macOS Intel (v1.1.0-beta.1 Beta)</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#downloads"><strong>All Downloads</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#screenshots"><strong>Screenshots</strong></a>
   &nbsp;&middot;&nbsp;
@@ -80,7 +82,7 @@ Writing clear technical announcements often gets pushed aside during active engi
 - **GitHub Repository Intelligence:** Fetches repository metadata, README files, languages, and releases via the official GitHub API across visible six-stage progress tracking without inventing architecture claims.
 - **Certificate OCR & Deduplication:** Extracts title, issuer, recipient, issue date, and skills from PDF, PNG, and JPG files, checks SHA256 file hashes to block duplicates, and pauses low-confidence fields for review.
 - **Unicode Post Formatting & Composer:** Converts Markdown emphasis into clean Unicode typography (`format_linkedin_post()`), strips raw asterisks, and shows final formatted copy prior to confirmation.
-- **Bundled Local AI (`llama.cpp`):** Ships the Windows Vulkan/CPU `llama-server` runtime inside the installer with no Ollama prerequisite. Downloads **Qwen3.5 4B (`Qwen3.5-4B-Q4_K_M.gguf`, ~2.74 GB)** or smaller fallback options on first launch into persistent `%LOCALAPPDATA%\LinkedInHandler\models` storage.
+- **Bundled Local AI (`llama.cpp`):** Ships the `llama-server` runtime inside the installer (Vulkan/CPU on Windows; Metal/CPU on macOS) with no Ollama prerequisite. Downloads **Qwen3.5 4B (`Qwen3.5-4B-Q4_K_M.gguf`, ~2.74 GB)** or smaller fallback options on first launch into persistent user storage (`%LOCALAPPDATA%\LinkedInHandler\models` on Windows; `~/Library/Application Support/LinkedInHandler/models` on macOS).
 - **Permission-Aware Comment Drafting:** Drafts contextual comments from manually supplied LinkedIn post URLs and context text, submitting only through official APIs when Developer App permissions allow.
 
 ---
@@ -88,54 +90,67 @@ Writing clear technical announcements often gets pushed aside during active engi
 ## Security & Known Limitations
 
 - **Strict Draft-First Confirmation:** Analysis and extraction never publish automatically (`auto_publish` stays disabled). Every public LinkedIn post, scheduled publish, or comment requires explicit user confirmation in a second review dialog enforced by the backend.
-- **Official APIs & Encrypted Credentials:** Uses official LinkedIn OAuth 2.0 and REST APIs without scraping, session cookie extraction, or browser password automation. OAuth tokens and secrets are encrypted locally at rest with Fernet backed by Windows DPAPI.
-- **Unsigned Windows Installer:** `LinkedIn-Handler-Setup-1.0.1.exe` is currently unsigned, so Windows Defender SmartScreen may display an *Unknown publisher* prompt on launch. Always verify [CHECKSUMS.txt](./CHECKSUMS.txt) first.
+- **Official APIs & Encrypted Credentials:** Uses official LinkedIn OAuth 2.0 and REST APIs without scraping, session cookie extraction, or browser password automation. OAuth tokens and secrets are encrypted locally at rest with Fernet backed by Windows DPAPI (`DPAPI:`) or macOS Login Keychain (`KEYCHAIN:`).
+- **macOS Beta Status (No Physical Hardware Sign-off Yet):** Both macOS `v1.1.0-beta.1` DMGs passed automated GitHub Actions packaging and smoke tests on `macos-15` (`arm64`) and `macos-15-intel` (`x64`), **but physical Mac hardware verification has not yet been completed.**
+- **Unsigned Installers (SmartScreen & Gatekeeper):** Neither the stable Windows installer nor the macOS beta DMGs are code-signed or Apple-notarized. Windows Defender SmartScreen may display an *Unknown publisher* warning, and macOS Gatekeeper may require **Finder -> Right-click `LinkedIn Handler.app` -> Open** (or **System Settings -> Privacy & Security -> Open Anyway**) on first launch. Always verify [CHECKSUMS.txt](./CHECKSUMS.txt) first.
 - **Connectivity & Scheduler Boundaries:** Once the GGUF model finishes downloading, AI drafting operates locally offline. Initial model downloads, GitHub API queries, LinkedIn OAuth, and publishing require internet access, and scheduled posts require the desktop app to remain open.
 
 ---
 
-## Download LinkedIn Handler for Windows (`v1.0.1`)
+<a id="downloads"></a>
+## Downloads (Windows Stable & macOS Beta)
 
-| Property | Value |
-| :--- | :--- |
-| **Installer** | `LinkedIn-Handler-Setup-1.0.1.exe` |
-| **Version** | `1.0.1` (Windows x64 NSIS Desktop Installer) |
-| **Size** | `134.10 MB` (`140,612,798` bytes — excludes ~2.74 GB first-launch AI model) |
-| **Direct Download** | [Download LinkedIn-Handler-Setup-1.0.1.exe](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.0.1/LinkedIn-Handler-Setup-1.0.1.exe) |
-| **Source Code Archive** | [Download LinkedIn-Handler-v1.0.1-source.zip](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.0.1/LinkedIn-Handler-v1.0.1-source.zip) (`0.34 MB` / `355,175` bytes) |
-| **Release Notes** | [GitHub Release v1.0.1](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.0.1) &middot; [CHANGELOG.md](./CHANGELOG.md) |
-| **Installer SHA-256** | `844135f3a7a6e9d4cb8b0f039d2b698c9858e1b6d836f825e15a3cd37c478578` |
-| **Source ZIP SHA-256** | `21bc84b040f322e1ae3c2e35debdf04b97ea444144933ad92ee86687d10b5a38` |
+| Platform | Architecture | Version & Status | Installer | Size | Download |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Windows** | x64 (`x86_64`) | **`v1.0.1` (Stable)** | `LinkedIn-Handler-Setup-1.0.1.exe` | `134.10 MB` (`140,612,798` bytes) | [Download `.exe`](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.0.1/LinkedIn-Handler-Setup-1.0.1.exe) |
+| **macOS** | Apple Silicon (`ARM64`) | **`v1.1.0-beta.1` (BETA)** | `LinkedIn-Handler-macOS-arm64.dmg` | `166.43 MB` (`174,511,599` bytes) | [Download ARM64 `.dmg`](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.1.0-beta.1/LinkedIn-Handler-macOS-arm64.dmg) |
+| **macOS** | Intel (`x64` / `x86_64`) | **`v1.1.0-beta.1` (BETA)** | `LinkedIn-Handler-macOS-x64.dmg` | `154.65 MB` (`162,160,153` bytes) | [Download Intel `.dmg`](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.1.0-beta.1/LinkedIn-Handler-macOS-x64.dmg) |
 
-### Verifying Installer Checksum
+> **First-Launch Model Notice:** All installers exclude the ~2.74 GB Qwen3.5 4B GGUF weights. The model downloads once inside first-launch setup with pause, resume, and SHA-256 verification.
 
+### SHA-256 Checksums & Verification
+
+| Artifact | SHA-256 Checksum | Release |
+| :--- | :--- | :--- |
+| `LinkedIn-Handler-Setup-1.0.1.exe` | `844135f3a7a6e9d4cb8b0f039d2b698c9858e1b6d836f825e15a3cd37c478578` | [v1.0.1](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.0.1) |
+| `LinkedIn-Handler-v1.0.1-source.zip` | `34fd5a9d287071847cdbfa1425340488bb8719c6f382454f3fba0a65de03a76f` | [v1.0.1](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.0.1) |
+| `LinkedIn-Handler-macOS-arm64.dmg` *(BETA)* | `9063658a2bfaac794ae8167568eacd4b7bc9601c5084a7ea82076a004e9c6b0e` | [v1.1.0-beta.1](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.1.0-beta.1) |
+| `LinkedIn-Handler-macOS-x64.dmg` *(BETA)* | `5286e2378fff88ab4d78d48fe8f26cf62d403cd644cd0a8e5936d12a4899b960` | [v1.1.0-beta.1](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.1.0-beta.1) |
+| `LinkedIn-Handler-v1.1.0-beta.1-source.zip` | `02f0a9ca0ab063b21252005414d25dea7709ebf6d43e45b7332c4aee4b9874e8` | [v1.1.0-beta.1](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.1.0-beta.1) |
+
+**Windows (PowerShell):**
 ```powershell
 Get-FileHash .\LinkedIn-Handler-Setup-1.0.1.exe -Algorithm SHA256
 ```
 
-### What's New in `v1.0.1`
-- Displays the active LinkedIn account `CONNECTED` status independently of historical `linkedin.oauth.denied` records.
-- Labels earlier OAuth denials clearly as historical events with parsed denial details rather than triggering false global disconnection warnings.
-- Highlights the latest active `linkedin.oauth.connected` record and adds audit history filters (`All`, `Errors`, `Successful`).
-- Preserves existing connected accounts, local SQLite records, and `%LOCALAPPDATA%\LinkedInHandler\models` across upgrades.
+**macOS (Terminal):**
+```bash
+shasum -a 256 ./LinkedIn-Handler-macOS-arm64.dmg
+shasum -a 256 ./LinkedIn-Handler-macOS-x64.dmg
+```
+
+**macOS Beta Installation Instructions:**
+1. Verify the `.dmg` SHA-256 checksum matches [CHECKSUMS.txt](./CHECKSUMS.txt).
+2. Open the DMG matching your Mac architecture (`arm64` for Apple Silicon M1–M4; `x64` for Intel) and drag `LinkedIn Handler.app` into `/Applications`.
+3. Because this beta build is unsigned and unnotarized, open it on first launch via **Finder -> Right-click `LinkedIn Handler.app` -> Open** (or **System Settings -> Privacy & Security -> Open Anyway**).
 
 ---
 
 ## Technology Stack & Source Archive
 
-- **Desktop Shell & Packaging:** Electron `35.3.0`, electron-builder `26.0.12` (Windows x64 NSIS)
-- **Desktop Interface:** React `19.1.0`, TypeScript `5.8.3`, Tailwind CSS `4.1.7`, Vite `6.3.5`, Lucide React
+- **Desktop Shell & Packaging:** Electron `35.x`, electron-builder `26.x` (Windows x64 NSIS; macOS `arm64` & `x64` DMG)
+- **Desktop Interface:** React `19.1.0`, TypeScript `5.8.3`, Tailwind CSS `4.1.7`, Vite `6.x`, Lucide React
 - **Local API Backend:** Python, FastAPI `0.115.12`, Uvicorn `0.34.0`, Pydantic `2.11.3`, SQLAlchemy `2.0.40`, SQLite, HTTPX `0.28.1`
-- **Embedded Local AI:** Bundled `llama.cpp` Windows runtime (`vulkan-x64` + CPU fallback), GGUF (`Qwen3.5 4B Q4_K_M`)
-- **OCR & Security:** `pypdf`, `pypdfium2`, `pytesseract`, `Pillow`, `cryptography` (`46.0.7`) + Windows DPAPI
+- **Embedded Local AI:** Bundled `llama.cpp` (`vulkan-x64` / `Metal` + CPU fallback), GGUF (`Qwen3.5 4B Q4_K_M`)
+- **OCR & Security:** `pypdf`, `pypdfium2`, `pytesseract`/WinRT (Windows), Apple Vision OCR Swift CLI (macOS), `cryptography` (`46.0.7`) + DPAPI / Keychain
 - **Testing & Verification:** Pytest `8.3.5`, Ruff, ESLint, Vitest `5.1.2`
 
-Download the complete source archive from the `v1.0.1` release to inspect or run locally from source:
+Download the sanitized source archive from [`v1.0.1`](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.0.1) or [`v1.1.0-beta.1`](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.1.0-beta.1) to inspect or run locally from source:
 
 ```powershell
-# Download https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.0.1/LinkedIn-Handler-v1.0.1-source.zip
-Expand-Archive .\LinkedIn-Handler-v1.0.1-source.zip -DestinationPath .\LinkedIn-Handler-src
-cd .\LinkedIn-Handler-src\LinkedIn-Handler-1.0.1
+# Download https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.1.0-beta.1/LinkedIn-Handler-v1.1.0-beta.1-source.zip
+Expand-Archive .\LinkedIn-Handler-v1.1.0-beta.1-source.zip -DestinationPath .\LinkedIn-Handler-src
+cd .\LinkedIn-Handler-src\LinkedIn-Handler-1.1.0-beta.1\linkedin-handler
 npm install
 cd .\backend
 python -m venv .venv
@@ -146,4 +161,4 @@ npm run dev
 ```
 
 - **Official Website:** https://linkedin-handler-site.vercel.app
-- **Releases & Notes:** [GitHub Release v1.0.1](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.0.1) &middot; [CHANGELOG.md](./CHANGELOG.md) &middot; [CHECKSUMS.txt](./CHECKSUMS.txt) &middot; [Issue Tracker](https://github.com/PratyushRaj03/linkedin-handler/issues)
+- **Releases & Notes:** [v1.1.0-beta.1 (macOS Beta)](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.1.0-beta.1) &middot; [v1.0.1 (Windows Stable)](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.0.1) &middot; [CHANGELOG.md](./CHANGELOG.md) &middot; [CHECKSUMS.txt](./CHECKSUMS.txt) &middot; [Issue Tracker](https://github.com/PratyushRaj03/linkedin-handler/issues)
