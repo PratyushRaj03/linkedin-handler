@@ -13,7 +13,7 @@ All notable releases and changes for **LinkedIn Handler** are documented in this
 - Windows x64 installer and macOS Apple Silicon ARM64 and Intel x64 preview installers.
 
 ### Verification
-- Corrected macOS artifacts passed both architecture jobs in [GitHub Actions run 52410921409](https://github.com/PratyushRaj03/linkedin-handler-source/actions/runs/52410921409), from private source commit `5cec1c126a148e353a4530ea85547c6c6d4b634d`.
+- Corrected macOS artifacts passed both architecture jobs in the verified GitHub Actions build.
 - Backend tests and Ruff, TypeScript, ESLint, Vitest, architecture and ad-hoc signature-integrity checks, DMG verification, packaged backend health, OCR, and Keychain persistence passed.
 
 ### Release assets
