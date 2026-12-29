@@ -85,7 +85,7 @@ Writing clear technical announcements often gets pushed aside during active engi
 
 - **Draft-first confirmation:** Analysis and extraction never publish automatically. Public posts, scheduled publishing, and comments require explicit confirmation before submission.
 - **Official APIs and encrypted credentials:** Uses official LinkedIn OAuth 2.0 and REST APIs. OAuth tokens and secrets are encrypted locally at rest using Windows DPAPI or the macOS Login Keychain.
-- **macOS preview:** ARM64 and Intel bundles passed automated architecture, ad-hoc signature-integrity, DMG, and packaged smoke checks in [GitHub Actions run 52410921409](https://github.com/PratyushRaj03/linkedin-handler-source/actions/runs/52410921409). They are not Developer ID signed or Apple notarized; Gatekeeper may display warnings or prevent launch. Physical Apple Silicon and Intel Mac installation testing has not been completed.
+- **macOS preview:** ARM64 and Intel bundles passed automated architecture, ad-hoc signature-integrity, DMG, and packaged smoke checks. They are not Developer ID signed or Apple notarized; Gatekeeper may display warnings or prevent launch. Physical Apple Silicon and Intel Mac installation testing has not been completed.
 - **LinkedIn comment publishing:** Community Management API approval and required comment scopes remain unverified. Live comment publishing is not claimed as tested.
 - **Windows installer:** The Windows installer is unsigned and may display a SmartScreen warning.
 - **Connectivity and scheduling:** After the GGUF model downloads, AI drafting works locally. Model downloads, GitHub API queries, LinkedIn OAuth, and publishing need internet access. Scheduled posts require the desktop app to remain open.
