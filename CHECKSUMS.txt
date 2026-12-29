@@ -1,5 +1,20 @@
-LinkedIn Handler v1.2.0 — verified Windows installer
+# SHA-256 checksums for LinkedIn Handler installer assets
+
+## v1.2.0 Preview
 
 4d409fdc11803e433cf7eb1414b4ce0823c6f97f245d10ab40398f806bb381fd  LinkedIn-Handler-Setup-1.2.0.exe
+2503e6b39b27c1559674baa6218c03c598a8087b1ac3eca46a31cea5fc2dcffe  LinkedIn-Handler-macOS-arm64.dmg
+8b9e9fe64658ae90b1dd8518670f7b8dc56079c5e5d36403a4fba7e310c36e92  LinkedIn-Handler-macOS-x64.dmg
 
-macOS preview downloads are paused. The existing v1.2.0 DMGs have a verified signature-integrity defect. Corrected builds passed GitHub Actions verification but have not yet been published here.
+## v1.1.0-beta.1 macOS preview (historical)
+
+9063658a2bfaac794ae8167568eacd4b7bc9601c5084a7ea82076a004e9c6b0e  LinkedIn-Handler-macOS-arm64.dmg
+5286e2378fff88ab4d78d48fe8f26cf62d403cd644cd0a8e5936d12a4899b960  LinkedIn-Handler-macOS-x64.dmg
+
+## v1.0.1 Windows
+
+844135f3a7a6e9d4cb8b0f039d2b698c9858e1b6d836f825e15a3cd37c478578  LinkedIn-Handler-Setup-1.0.1.exe
+
+## v1.0.0 Windows
+
+0d6aa6eaae27e9531124753fe369279ad66b1f419b7135f2a696ce99967504c2  LinkedIn-Handler-Setup-1.0.0.exe
