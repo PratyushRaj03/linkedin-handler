@@ -2,6 +2,31 @@
 
 All notable releases and changes for **LinkedIn Handler** are documented in this file.
 
+## [1.2.0] - 2026-12-29 (Preview Prerelease)
+
+### Added and improved
+- Six local GGUF models with hardware-aware recommendations, resumable and SHA-256-verified downloads, switching, and removal.
+- Improved LinkedIn post generation with intent-aware drafting and concise, standard, and detailed length options.
+- Deeper GitHub repository insights using repository metadata, manifests, structure, and selected source files.
+- Markdown normalization for LinkedIn previews and publishing while retaining editable drafts.
+- Comment permission diagnostics, OAuth scope tracking, draft-preserving reauthorization, organization role checks, and duplicate-submission safeguards.
+- Windows x64 installer and macOS Apple Silicon ARM64 and Intel x64 preview installers.
+
+### Verification
+- Corrected macOS artifacts passed both architecture jobs in [GitHub Actions run 52410921409](https://github.com/PratyushRaj03/linkedin-handler-source/actions/runs/52410921409), from private source commit `5cec1c126a148e353a4530ea85547c6c6d4b634d`.
+- Backend tests and Ruff, TypeScript, ESLint, Vitest, architecture and ad-hoc signature-integrity checks, DMG verification, packaged backend health, OCR, and Keychain persistence passed.
+
+### Release assets
+- Windows x64: `LinkedIn-Handler-Setup-1.2.0.exe` (171,605,603 bytes), SHA-256 `4d409fdc11803e433cf7eb1414b4ce0823c6f97f245d10ab40398f806bb381fd`.
+- macOS ARM64: `LinkedIn-Handler-macOS-arm64.dmg` (188,592,068 bytes), SHA-256 `2503e6b39b27c1559674baa6218c03c598a8087b1ac3eca46a31cea5fc2dcffe`.
+- macOS Intel x64: `LinkedIn-Handler-macOS-x64.dmg` (178,126,213 bytes), SHA-256 `8b9e9fe64658ae90b1dd8518670f7b8dc56079c5e5d36403a4fba7e310c36e92`.
+
+### Preview limitations
+- Mac packages use ad-hoc signatures for bundle integrity. They are not Developer ID signed or Apple notarized; Gatekeeper may warn or prevent launch.
+- Physical Apple Silicon and Intel Mac installation testing has not been completed.
+- LinkedIn Community Management API approval and required comment scopes remain unverified. Live comment publishing is not claimed as tested.
+- Windows installer is unsigned and may display a SmartScreen warning.
+
 ## [1.1.0-beta.1] - 2026-12-26 (macOS Beta Pre-Release)
 
 ### Added
