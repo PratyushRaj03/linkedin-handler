@@ -13,7 +13,6 @@ All notable releases and changes for **LinkedIn Handler** are documented in this
 - **Release Assets:**
   - `LinkedIn-Handler-macOS-arm64.dmg` (`174,511,599` bytes / `166.43 MB`, SHA-256 `9063658a2bfaac794ae8167568eacd4b7bc9601c5084a7ea82076a004e9c6b0e`)
   - `LinkedIn-Handler-macOS-x64.dmg` (`162,160,153` bytes / `154.65 MB`, SHA-256 `5286e2378fff88ab4d78d48fe8f26cf62d403cd644cd0a8e5936d12a4899b960`)
-  - `LinkedIn-Handler-v1.1.0-beta.1-source.zip` (`384,013` bytes / `0.37 MB`, SHA-256 `02f0a9ca0ab063b21252005414d25dea7709ebf6d43e45b7332c4aee4b9874e8`)
 
 ## [1.0.1] - 2026-12-23 (Windows Stable)
 
@@ -27,7 +26,6 @@ All notable releases and changes for **LinkedIn Handler** are documented in this
   - Keeps two-step confirmation strictly enforced before any public LinkedIn action.
 - **Release Assets:**
   - `LinkedIn-Handler-Setup-1.0.1.exe` (`140,612,798` bytes / `134.10 MB`, SHA256 `844135f3a7a6e9d4cb8b0f039d2b698c9858e1b6d836f825e15a3cd37c478578`)
-  - `LinkedIn-Handler-v1.0.1-source.zip` (`374,971` bytes / `0.36 MB`, sanitized archive SHA256 `34fd5a9d287071847cdbfa1425340488bb8719c6f382454f3fba0a65de03a76f`)
 
 ## [1.0.0] - 2026-12-22
 
