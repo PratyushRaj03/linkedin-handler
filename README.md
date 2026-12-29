@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  LinkedIn Handler is a standalone desktop productivity workspace for **Windows** (stable) and **macOS** (**Beta**) built with Electron, React 19, and FastAPI that turns GitHub repositories, verified certificates, and engineering milestones into reviewed LinkedIn posts using bundled <code>llama.cpp</code> local AI inference.
+  LinkedIn Handler is a standalone desktop productivity workspace for Windows and macOS preview users. It turns GitHub repositories, verified certificates, and engineering milestones into reviewed LinkedIn posts using bundled <code>llama.cpp</code> local AI inference.
 </p>
 
 <p align="center">
@@ -17,7 +17,9 @@
   &nbsp;&middot;&nbsp;
   <a href="https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/LinkedIn-Handler-Setup-1.2.0.exe"><strong>Windows x64 (v1.2.0)</strong></a>
   &nbsp;&middot;&nbsp;
-  <strong>macOS Preview: downloads paused pending corrected installers</strong>
+  <a href="https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/LinkedIn-Handler-macOS-arm64.dmg"><strong>macOS Apple Silicon (v1.2.0 Preview)</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/LinkedIn-Handler-macOS-x64.dmg"><strong>macOS Intel (v1.2.0 Preview)</strong></a>
   &nbsp;&middot;&nbsp;
   <a href="#downloads"><strong>All Downloads</strong></a>
   &nbsp;&middot;&nbsp;
@@ -25,7 +27,6 @@
   &nbsp;&middot;&nbsp;
   <a href="./CHECKSUMS.txt"><strong>Checksums</strong></a>
 </p>
-
 ---
 
 ## Screenshots
@@ -75,50 +76,45 @@ Explore the workspace across 7 genuine Windows desktop captures (`1280 x 860`) r
 
 ## About the Project
 
-Writing clear technical announcements often gets pushed aside during active engineering work. **LinkedIn Handler** brings repository analysis, certificate extraction, local AI drafting, and LinkedIn post management into one focused Windows desktop application:
+Writing clear technical announcements often gets pushed aside during active engineering work. **LinkedIn Handler** brings repository analysis, certificate extraction, local AI drafting, and LinkedIn post management into one focused desktop application:
 
 - **GitHub Repository Intelligence:** Fetches repository metadata, README files, languages, and releases via the official GitHub API across visible six-stage progress tracking without inventing architecture claims.
 - **Certificate OCR & Deduplication:** Extracts title, issuer, recipient, issue date, and skills from PDF, PNG, and JPG files, checks SHA256 file hashes to block duplicates, and pauses low-confidence fields for review.
 - **Unicode Post Formatting & Composer:** Converts Markdown emphasis into clean Unicode typography (`format_linkedin_post()`), strips raw asterisks, and shows final formatted copy prior to confirmation.
-- **Bundled Local AI (`llama.cpp`):** Ships the `llama-server` runtime inside the installer (Vulkan/CPU on Windows; Metal/CPU on macOS) with no Ollama prerequisite. Downloads **Qwen3.5 4B (`Qwen3.5-4B-Q4_K_M.gguf`, ~2.74 GB)** or smaller fallback options on first launch into persistent user storage (`%LOCALAPPDATA%\LinkedInHandler\models` on Windows; `~/Library/Application Support/LinkedInHandler/models` on macOS).
-- **Permission-Aware Comment Drafting:** Drafts contextual comments from manually supplied LinkedIn post URLs and context text, submitting only through official APIs when Developer App permissions allow.
+- **Bundled Local AI (`llama.cpp`):** Ships the `llama-server` runtime inside the installer (Vulkan/CPU on Windows; Metal/CPU on macOS) with no Ollama prerequisite. Downloads **Qwen3.5 4B (`Qwen3.5-4B-Q4_K_M.gguf`, ~2.74 GB)** or smaller fallback options on first launch into persistent user storage (`%LOCALAPPDATA%\LinkedInHandler\models` on Windows; `~/Library/Application Support/LinkedInHandler## Security & Known Limitations
 
----
-
-## Security & Known Limitations
-
-- **Strict Draft-First Confirmation:** Analysis and extraction never publish automatically (`auto_publish` stays disabled). Every public LinkedIn post, scheduled publish, or comment requires explicit user confirmation in a second review dialog enforced by the backend.
-- **Official APIs & Encrypted Credentials:** Uses official LinkedIn OAuth 2.0 and REST APIs without scraping, session cookie extraction, or browser password automation. OAuth tokens and secrets are encrypted locally at rest with Fernet backed by Windows DPAPI (`DPAPI:`) or macOS Login Keychain (`KEYCHAIN:`).
-- **macOS Preview Availability:** Mac downloads are paused while corrected installers are prepared. The existing v1.2.0 Mac DMGs have a verified application signature integrity defect and may trigger a damaged app warning.ns packaging and smoke tests on `macos-15` (`arm64`) and `macos-15-intel` (`x64`), **but physical Mac hardware verification has not yet been completed.**
-- **Installer Trust:** The Windows installer is unsigned. The corrected Mac packages pass automated strict signature integrity checks, but they are not Developer ID signed or notarized. Gatekeeper may still block unnotarized preview builds.ndows installer nor the macOS beta DMGs are code-signed or Apple-notarized. Windows Defender SmartScreen may display an *Unknown publisher* warning, and macOS Gatekeeper may require **Finder -> Right-click `LinkedIn Handler.app` -> Open** (or **System Settings -> Privacy & Security -> Open Anyway**) on first launch. Always verify [CHECKSUMS.txt](./CHECKSUMS.txt) first.
-- **Connectivity & Scheduler Boundaries:** Once the GGUF model finishes downloading, AI drafting operates locally offline. Initial model downloads, GitHub API queries, LinkedIn OAuth, and publishing require internet access, and scheduled posts require the desktop app to remain open.
+- **Draft-first confirmation:** Analysis and extraction never publish automatically. Public posts, scheduled publishing, and comments require explicit confirmation before submission.
+- **Official APIs and encrypted credentials:** Uses official LinkedIn OAuth 2.0 and REST APIs. OAuth tokens and secrets are encrypted locally at rest using Windows DPAPI or the macOS Login Keychain.
+- **macOS preview:** ARM64 and Intel bundles passed automated architecture, ad-hoc signature-integrity, DMG, and packaged smoke checks in [GitHub Actions run 52410921409](https://github.com/PratyushRaj03/linkedin-handler-source/actions/runs/52410921409). They are not Developer ID signed or Apple notarized; Gatekeeper may display warnings or prevent launch. Physical Apple Silicon and Intel Mac installation testing has not been completed.
+- **LinkedIn comment publishing:** Community Management API approval and required comment scopes remain unverified. Live comment publishing is not claimed as tested.
+- **Windows installer:** The Windows installer is unsigned and may display a SmartScreen warning.
+- **Connectivity and scheduling:** After the GGUF model downloads, AI drafting works locally. Model downloads, GitHub API queries, LinkedIn OAuth, and publishing need internet access. Scheduled posts require the desktop app to remain open.
 
 ---
 
 <a id="downloads"></a>
-## Downloads (Windows v1.2.0 & macOS Preview Paused)
+## Downloads (v1.2.0 Preview)
 
-| Platform | Architecture | Version & Status | Installer | Download |
-| :--- | :--- | :--- | :--- | :--- |
-| **Windows** | x64 (`x86_64`) | **`v1.2.0` preview** | `LinkedIn-Handler-Setup-1.2.0.exe` | [Download `.exe`](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/LinkedIn-Handler-Setup-1.2.0.exe) |
-| **macOS** | Apple Silicon (`ARM64`) | **Preview paused** | Corrected installer not published | — |
-| **macOS** | Intel (`x64` / `x86_64`) | **Preview paused** | Corrected installer not published | — |
+| Platform | Architecture | Version & status | Installer | Size | Download | SHA-256 sidecar |
+| :--- | :--- | :--- | :--- | ---: | :--- | :--- |
+| **Windows** | x64 (`x86_64`) | `v1.2.0` preview | `LinkedIn-Handler-Setup-1.2.0.exe` | 171,605,603 bytes | [Download](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/LinkedIn-Handler-Setup-1.2.0.exe) | [Checksum](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/LinkedIn-Handler-Setup-1.2.0.exe.sha256) |
+| **macOS** | Apple Silicon (`ARM64`) | `v1.2.0` Preview | `LinkedIn-Handler-macOS-arm64.dmg` | 188,592,068 bytes | [Download](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/LinkedIn-Handler-macOS-arm64.dmg) | [Checksum](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/LinkedIn-Handler-macOS-arm64.dmg.sha256) |
+| **macOS** | Intel (`x64` / `x86_64`) | `v1.2.0` Preview | `LinkedIn-Handler-macOS-x64.dmg` | 178,126,213 bytes | [Download](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/LinkedIn-Handler-macOS-x64.dmg) | [Checksum](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/LinkedIn-Handler-macOS-x64.dmg.sha256) |
 
-> **macOS preview:** The existing v1.2.0 DMGs may show a damaged app warning. Corrected artifacts passed automated CI checks but are not available for download yet.
-
-> **First-Launch Model Notice:** All installers exclude the ~2.74 GB Qwen3.5 4B GGUF weights. The model downloads once inside first-launch setup with pause, resume, and SHA-256 verification.
-
-### SHA-256 Checksums & Verification
-
-| Artifact | SHA-256 Checksum | Release |
-| :--- | :--- | :--- |
-| `LinkedIn-Handler-Setup-1.2.0.exe` | `4d409fdc11803e433cf7eb1414b4ce0823c6f97f245d10ab40398f806bb381fd` | [v1.2.0](https://github.com/PratyushRaj03/linkedin-handler/releases/tag/v1.2.0) |
+Download all installer checksums from [SHA256SUMS.txt](https://github.com/PratyushRaj03/linkedin-handler/releases/download/v1.2.0/SHA256SUMS.txt). Verify each installer before opening it.
 
 **Windows (PowerShell):**
 ```powershell
 Get-FileHash .\LinkedIn-Handler-Setup-1.2.0.exe -Algorithm SHA256
 ```
 
+**macOS (Terminal):**
+```bash
+shasum -a 256 ./LinkedIn-Handler-macOS-arm64.dmg
+shasum -a 256 ./LinkedIn-Handler-macOS-x64.dmg
+```
+
+The macOS preview packages are not Developer ID signed or Apple notarized. Gatekeeper may warn or block launch. Physical Mac installation testing has not been completed.
 ---
 
 ## Technology Stack
