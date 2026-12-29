@@ -1,15 +1,5 @@
-# LinkedIn Handler Release Checksums (SHA-256)
-# Windows PowerShell: Get-FileHash .\LinkedIn-Handler-Setup-1.0.1.exe -Algorithm SHA256
-# macOS Terminal:     shasum -a 256 ./LinkedIn-Handler-macOS-arm64.dmg
+LinkedIn Handler v1.2.0 — verified Windows installer
 
-## v1.1.0-beta.1 (2026-12-26 — macOS Beta Pre-Release)
-9063658a2bfaac794ae8167568eacd4b7bc9601c5084a7ea82076a004e9c6b0e  LinkedIn-Handler-macOS-arm64.dmg  (174,511,599 bytes / 166.43 MB)
-5286e2378fff88ab4d78d48fe8f26cf62d403cd644cd0a8e5936d12a4899b960  LinkedIn-Handler-macOS-x64.dmg  (162,160,153 bytes / 154.65 MB)
-02f0a9ca0ab063b21252005414d25dea7709ebf6d43e45b7332c4aee4b9874e8  LinkedIn-Handler-v1.1.0-beta.1-source.zip  (384,013 bytes / 0.37 MB)
+4d409fdc11803e433cf7eb1414b4ce0823c6f97f245d10ab40398f806bb381fd  LinkedIn-Handler-Setup-1.2.0.exe
 
-## v1.0.1 (2026-12-23 — Windows Stable)
-844135f3a7a6e9d4cb8b0f039d2b698c9858e1b6d836f825e15a3cd37c478578  LinkedIn-Handler-Setup-1.0.1.exe  (140,612,798 bytes / 134.10 MB)
-34fd5a9d287071847cdbfa1425340488bb8719c6f382454f3fba0a65de03a76f  LinkedIn-Handler-v1.0.1-source.zip  (374,971 bytes / 0.36 MB)
-
-## v1.0.0 (2026-12-22)
-0d6aa6eaae27e9531124753fe369279ad66b1f419b7135f2a696ce99967504c2  LinkedIn-Handler-Setup-1.0.0.exe  (140,611,505 bytes / 134.10 MB)
+macOS preview downloads are paused. The existing v1.2.0 DMGs have a verified signature-integrity defect. Corrected builds passed GitHub Actions verification but have not yet been published here.
